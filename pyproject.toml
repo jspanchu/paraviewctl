@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paraviewctl"
+dynamic = ["version"]
+description = "Drive a running ParaView GUI from outside with JSON over HTTP"
+readme = "README.md"
+requires-python = ">=3.9"
+# None on purpose: PySide6 must match ParaView's Qt exactly, so
+# `paraviewctl-setup` installs it; the client needs only the standard library.
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+authors = [
+    {name = "Jaswant Panchumarti", email="jspanchu@gmail.com"},
+]
+
+[project.scripts]
+paraviewctl = "paraviewctl.client:main"
+paraviewctl-setup = "paraviewctl.cli:setup_main"
+paraviewctl-launch = "paraviewctl.cli:launch_main"
+
+[tool.hatch.version]
+path = "src/paraviewctl/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/data", "/.venv"]

@@ -1,0 +1,1 @@
+../../../.agents/skills/paraviewctl/SKILL.md
